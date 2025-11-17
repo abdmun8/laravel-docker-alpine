@@ -1,0 +1,14 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel-test
+    restart: unless-stopped
+    # volumes:
+    #   - .:/var/www
+    environment:
+      - APP_ENV=local
+      - APP_KEY=base64:rNOhFqTq5Zwh9JruB1QKdlrKBtHXJVLH6blVBfZdbSw=
+    ports:
+      - "8000:80"
